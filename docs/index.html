@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评教助手</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    background: #f8f9fa;
+    color: #333;
+    line-height: 1.7;
+  }
+  .hero {
+    text-align: center;
+    padding: 40px 0 30px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+  .hero .sub {
+    font-size: 16px;
+    color: #666;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .card {
+    background: #fff;
+    padding: 24px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #2c3e50;
+  }
+  .card h3 {
+    font-size: 16px;
+    margin: 12px 0 6px;
+    color: #555;
+  }
+
+  /* 安装按钮 */
+  .install-section {
+    text-align: center;
+  }
+  .install-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    background: #27ae60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 12px 0;
+    transition: background .15s;
+  }
+  .install-btn:hover { background: #219a52; }
+  .install-hint {
+    font-size: 13px;
+    color: #999;
+    margin-top: 8px;
+  }
+
+  /* 预设表格 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+  }
+  th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+  }
+  th {
+    font-weight: 600;
+    color: #555;
+    background: #fafafa;
+  }
+  td:first-child { font-weight: 600; }
+  .star { color: #e67e22; }
+
+  /* v1 bookmarklet */
+  .bookmarklet {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #95a5a6;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .bookmarklet:hover { background: #7f8c8d; }
+
+  .footer {
+    text-align: center;
+    padding: 30px 0 0;
+    font-size: 13px;
+    color: #aaa;
+  }
+  .footer a { color: #3498db; text-decoration: none; }
+
+  code { background: #f1f3f5; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📋 评教助手</h1>
+  <p class="sub">开源的评教自动填写脚本，可视化配置，一键提交</p>
+</div>
+
+<!-- v2 推荐安装 -->
+<div class="card install-section">
+  <h2>安装 <span class="badge">v2.0 推荐</span></h2>
+  <p style="margin-bottom:8px;">需先安装 <a href="https://www.tampermonkey.net/" target="_blank">Tampermonkey</a> 扩展</p>
+  <a class="install-btn" href="https://raw.githubusercontent.com/WANG3553520700/pingjiao-helper/main/build/main.user.js" target="_blank">
+    ⬇ 安装评教助手
+  </a>
+  <p class="install-hint">点击后 Tampermonkey 会自动弹出安装页面</p>
+</div>
+
+<!-- 功能说明 -->
+<div class="card">
+  <h2>功能</h2>
+  <ul>
+    <li><strong>自动扫描</strong>：识别页面上所有评教题目（单选、下拉、文字题）</li>
+    <li><strong>可视化面板</strong>：浮动在评教页面右侧，所有题目一目了然</li>
+    <li><strong>5 种预设策略</strong>：一键填完，支持逐题微调</li>
+    <li><strong>智能记忆</strong>：同一套评教模板自动恢复上次选择；不同评教自动继承策略偏好</li>
+    <li><strong>手动微调</strong>：每题独立下拉框，可对个别题目单独修改</li>
+  </ul>
+
+  <h3>预设策略</h3>
+  <table>
+    <tr><th>预设</th><th>行为</th></tr>
+    <tr><td>全选最优</td><td>每道题选第一个选项</td></tr>
+    <tr><td>全选最差</td><td>每道题选最后一个选项</td></tr>
+    <tr><td>选中间</td><td>每道题选中间选项</td></tr>
+    <tr><td>随机打散</td><td>每道题随机选一个选项</td></tr>
+    <tr><td><span class="star">⭐</span> 智能分散</td><td>90% 最优 + 10% 次优随机分布，防检测</td></tr>
+  </table>
+</div>
+
+<!-- 使用步骤 -->
+<div class="card">
+  <h2>使用</h2>
+  <ol>
+    <li>登录教务系统，打开评教页面</li>
+    <li>页面右侧自动弹出 <strong>评教助手面板</strong></li>
+    <li>点击预设按钮（或逐题微调）→ 点击 <strong>「✅ 提交评教」</strong></li>
+  </ol>
+</div>
+
+<!-- v1 备用 -->
+<div class="card">
+  <h2>旧版 v1 — 收藏夹小工具</h2>
+  <p style="font-size:13px;color:#888;margin-bottom:10px;">
+    不需要装任何扩展，拖到收藏夹即可使用。功能简单：全选第一项 + 下拉框选第二项 + 自动提交。
+  </p>
+  <a class="bookmarklet" href="javascript:void(function(){var g={};document.querySelectorAll('input[type=radio]').forEach(function(r){var n=r.getAttribute('name');if(n){if(!g[n])g[n]=[];g[n].push(r)}});for(var k in g){if(g[k].length){g[k][0].click();g[k][0].dispatchEvent(new Event('change',{bubbles:true}))}}document.querySelectorAll('select').forEach(function(s){if(s.options.length>1){s.selectedIndex=1;s.dispatchEvent(new Event('change',{bubbles:true}))}});alert('已自动选完！3秒后自动提交...');setTimeout(function(){var b=document.querySelectorAll('button,input[type=submit],a.btn,.btn');for(var i=0;i<b.length;i++){var t=(b[i].textContent||b[i].value||'').trim();if(t.indexOf('提交')>=0){b[i].click();alert('已提交！');return}}alert('未找到提交按钮，请手动提交')}(),3000)}())">自动评教 (v1)</a>
+  <p style="font-size:12px;color:#aaa;margin-top:8px;">拖到浏览器收藏夹栏即可</p>
+</div>
+
+<div class="footer">
+  <a href="https://github.com/WANG3553520700/pingjiao-helper">GitHub</a> · MIT License
+</div>
+
+</body>
+</html>

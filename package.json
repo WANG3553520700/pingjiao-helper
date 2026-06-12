@@ -1,0 +1,12 @@
+{
+  "name": "pingjiao-helper",
+  "version": "2.0.0",
+  "description": "评教自动填写助手 — 可视化配置面板，支持预设策略与微调",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
